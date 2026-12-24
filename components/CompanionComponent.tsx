@@ -51,11 +51,18 @@ const CompanionComponent = ({
     };
 
     const onMessage = (message: Message) => {
-      if (message.type === "transcript" && message.transcriptType === "final") {
-        const newMessage = { role: message.role, content: message.transcript };
-        setMessages((prev) => [newMessage, ...prev]);
-      }
+  if (
+    message.type === "transcript" &&
+    message.transcriptType === "final"
+  ) {
+    const newMessage = {
+      role: message.role,
+      content: message.transcript,
     };
+
+    setMessages((prev) => [newMessage, ...prev]);
+  }
+};
 
     const onSpeechStart = () => setIsSpeaking(true);
     const onSpeechEnd = () => setIsSpeaking(false);
@@ -152,12 +159,12 @@ const CompanionComponent = ({
           <div className="user-avatar">
             <Image
               src={userImage}
-              alt={userName}
+              alt={userName || "User profile"}
               width={130}
               height={130}
               className="rounded-lg"
             />
-            <p className="font-bold text-2xl">{userName}</p>
+            <p className="font-bold text-2xl">{userName || "User"}</p>
           </div>
           <button
             className="btn-mic"
